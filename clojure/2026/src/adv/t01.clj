@@ -7,13 +7,14 @@
        (split-lines)
        (map parse-long)))
 
-(defn solve [ns]
+(defn solve [rev? ns]
   (->> ns
 				   (frequencies)
-				   (sort-by (comp - second)) 
+				   (sort-by (comp (if rev? - +) second)) 
 				   (take 3)
 				   (map first)
 				   (apply *)
   ))
 
-(defn f [] (solve input))
+(defn f [] (solve true input))
+(defn f2 [] (solve false input))
