@@ -22,9 +22,6 @@
        (tree? m [y2 x1])
        (tree? m [y1 x2])))
 
-(defn square [[y1 x1] [y2 x2]]
- (* (abs (- y1 y2)) (abs (- x1 x2))))
-
 (defn solve [m]
   (let [trees (vec (find-trees m))
         squares (for [t (range (count trees))
@@ -32,5 +29,22 @@
                       :when (square? m (trees t) (trees u))]
                   [(trees t) (trees u)])]
     (->> squares
-         ;(sort-by (partial apply square) >)
+         (count))))
+
+(defn square2? [m [y1 x1 :as p1] [y2 x2 :as p2]]
+  (when (and ;(not= p1 p2)
+             (< x1 x2)
+             (<= y1 y2))
+     (let [dx (- x2 x1) 
+           dy (- y2 y1)]        
+       (and (tree? m [(+ y2 dx) (- x2 dy)])
+            (tree? m [(+ y1 dx) (- x1 dy)])))))
+
+(defn solve2 [m]
+  (let [trees (vec (find-trees m))
+        squares (for [t (range (count trees))
+                      u (range (count trees))
+                      :when (square2? m (trees t) (trees u))]
+                  [(trees t) (trees u)])]
+    (->> squares
          (count))))
