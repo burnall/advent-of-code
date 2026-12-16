@@ -20,7 +20,7 @@
   (iter xs (repeat n \?) []))
 
 (defn instr-len [xs]
-  (->> (range 1 100)
+  (->> (range 1 100000)
        (filter (partial instr? xs))
        (first)))
 
@@ -28,3 +28,8 @@
   (->> lines
        (map instr-len)
        (apply +)))
+
+(defn solve2 [lines]
+  (->> lines
+       (apply str)
+       (instr-len)))
